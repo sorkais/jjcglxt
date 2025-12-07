@@ -5,6 +5,10 @@ import com.jjcglxt.model.User;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
+import javax.swing.JMenuBar;
+import javax.swing.JMenu;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
@@ -29,6 +33,19 @@ public class MainFrame extends JFrame {
         tabs.addTab("销售记录", salesPanel);
         tabs.addTab("密码修改", new PasswordPanel(user));
         add(tabs, BorderLayout.CENTER);
+        JMenuBar bar = new JMenuBar();
+        JMenu m = new JMenu("系统");
+        JMenuItem logout = new JMenuItem("退出登录");
+        m.add(logout);
+        bar.add(m);
+        setJMenuBar(bar);
+        logout.addActionListener(e -> {
+            int ok = JOptionPane.showConfirmDialog(this, "确认退出登录？", "确认", JOptionPane.YES_NO_OPTION);
+            if (ok == JOptionPane.YES_OPTION) {
+                dispose();
+                new LoginFrame().setVisible(true);
+            }
+        });
         furniturePanel.setOnSalesChanged(() -> salesPanel.reload());
         tabs.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
